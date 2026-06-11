@@ -1,0 +1,30 @@
+I = imread('the door.tif');
+I = rgb2gray(I);
+I = I < 165;
+
+S1 = strel('square', 3);
+S2 = strel('square', 5);
+S3 = strel('square', 7);
+
+tiledlayout(3,3);
+nexttile;
+imshow(I);
+title('Binaryzacja');
+nexttile;
+imshow(imerode(I, S1));
+title('Erozja 3x3');
+nexttile;
+imshow(imerode(I, S2));
+title('Erozja 5x5');
+nexttile;
+imshow(imerode(I, S3));
+title('Erozja 7x7');
+nexttile;
+imshow(imdilate(I, S1));
+title('Dylatacja 3x3');
+nexttile;
+imshow(imdilate(I, S2));
+title('Dylatacja 5x5');
+nexttile;
+imshow(imdilate(I, S3));
+title('Dylatacja 7x7');
